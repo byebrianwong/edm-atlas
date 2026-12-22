@@ -2,14 +2,15 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import DetailPanel from "./DetailPanel";
 
 /**
- * The right-hand detail panel — the heart of the atlas. It opens when a genre is
- * selected and renders that genre's family chip, BPM, the "why it sounds like
- * this" line, signature elements, two Spotify players, the synth "building
- * blocks" demo, and chips for every connected genre.
+ * The panel that opens when you pick a genre. The header gives the tempo, the beat
+ * type and where the genre began. Below it are three tabs:
  *
- * Each story below just seeds `selectedId` in the store via `parameters.atlas`;
- * the panel reads it like it does in the real app. The **Connects to** chips are
- * live — click one to fly to that genre without leaving the story.
+ * - **Sound**: how to recognize the genre, and its drums, bass, harmony and hook,
+ *   each with its real pattern and a loop you can take apart
+ * - **Connections**: every linked genre and the reason for the link
+ * - **Tracks**: real tracks on Spotify
+ *
+ * Each story sets `selectedId` and `panelTab` through `parameters.atlas`.
  */
 const meta = {
   title: "Overview/Detail Panel",
@@ -19,9 +20,8 @@ const meta = {
     docs: {
       description: {
         component:
-          "Selecting a star (or a genre card in the list view) opens this panel. " +
-          "Press `Esc`, the close button, or the brand mark to dismiss it. The " +
-          '"Connects to" chips re-select live, so you can wander the graph from here.',
+          "Opens from the map, the list or search. `Esc`, the close button and the " +
+          "logo close it. Genre names on the Connections tab open that genre.",
       },
     },
   },
@@ -30,22 +30,22 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** The genre at the center of the map — cyan House, six connections, an anchor. */
+/** The Sound tab for the genre with the most links. */
 export const House: Story = {
   parameters: { atlas: { selectedId: "house" } },
 };
 
-/** A sparse, hypnotic genre — purple Techno with just a few cross-family links. */
-export const Techno: Story = {
-  parameters: { atlas: { selectedId: "techno" } },
+/** The Connections tab, with all three kinds of link. */
+export const Connections: Story = {
+  parameters: { atlas: { selectedId: "trance", panelTab: "connections" } },
 };
 
-/** Pink "Bass music" family — halftime wobble at 140 BPM. */
+/** A half-time beat, and a genre with layers switched off. */
 export const Dubstep: Story = {
-  parameters: { atlas: { selectedId: "dubstep" } },
+  parameters: { atlas: { selectedId: "dubstep", muted: ["harmony"], solo: null } },
 };
 
-/** An edge of the atlas — indigo Retro, the smallest cluster. */
+/** The only genre in its family. */
 export const Synthwave: Story = {
-  parameters: { atlas: { selectedId: "synthwave" } },
+  parameters: { atlas: { selectedId: "synthwave", panelTab: "connections" } },
 };

@@ -1,32 +1,35 @@
 # EDM Atlas
 
-Explore electronic dance music as a navigable 3D star map. Each of 31 subgenres
-is a glowing star; related genres are linked into constellations and grouped into
-8 family clusters. Click any star to read what defines that genre, hear a real
-example on Spotify, and play a synthesized "building blocks" demo of its signature
-rhythm, bass and effect.
+Explore electronic dance music as a 3D map. It covers 31 genres in 8 families. Open
+a genre to hear what it is made of, see its whole family and every genre it connects
+to, and read why they are related.
 
-Built with React + TypeScript + Vite, `@react-three/fiber` (three.js) for the
-scene, `@react-three/postprocessing` for bloom, Zustand for state, and Tone.js for
-the synthesized genre demos.
+Built with React + TypeScript + Vite, `@react-three/fiber` (three.js) for the map,
+`@react-three/postprocessing` for the glow, and Zustand for state. The loops are
+built in the browser by a small synthesizer written for this project.
 
 ## Features
 
-- **3D star map** — 31 genres laid out as family clusters in deep space, with a
-  parallax starfield, per-family nebulae, constellation edges, bloom, and a
-  cinematic fly-to camera.
-- **Learn each genre** — a plain-language "what makes it unique" hook, the concrete
-  signature elements, and BPM range.
-- **Real examples** — two embedded Spotify tracks per genre (resolved to canonical,
-  most-streamed official versions).
-- **Hear the building blocks** — a Tone.js engine synthesizes each genre's
-  defining loop (the wub, the pump, the 303, the log drum…) right next to the real
-  track. Lazy-loaded — Tone.js only downloads when you press play.
-- **Find your way** — search (`/`), a family legend that doubles as a filter, and
-  clickable "connects to" chips that fly the camera between genres.
-- **Touch screens**: phones have no hover, so the first tap zooms into that area
-  and names every star (nudged apart so they don't overlap). Tap a name or star
-  to open it; tap empty space to step back out.
+- **Three looks for the map**, with an animated change between them:
+  - **Galaxy**: each genre is a star and each family is a spiral galaxy.
+  - **Sequencer**: each genre is a disc that shows its real drum and bass pattern,
+    with a playhead moving at its real tempo.
+  - **Timeline**: genres are placed by the year they appeared (left to right) and
+    their tempo (height).
+- **Names**: show the main genre of each family, or all 31.
+- **Open a genre** and its whole family plus everything it connects to moves into
+  view, on any screen size. Each linked genre says how it is related. The line style
+  shows the kind of link: solid = grew out of, dashed = influenced, dotted = similar
+  sound.
+- **Learn each genre**: how to recognize it, its drums, bass, harmony and hook with
+  the actual pattern drawn out, vocals, track layout, typical gear, and where and
+  when it began.
+- **Hear how it is built**: a four- or eight-bar loop per genre in four layers. Solo
+  a layer or switch it off while it plays.
+- **Why genres are related**: a written reason for every link, plus what the two
+  genres share in beat and tempo.
+- **Real examples**: Spotify players, starting with one recommended track.
+- **Search** (`/`) by genre or artist, and a family filter.
 - **Accessible fallback** — a full 2D list view (also the no-WebGL path and the
   SEO surface), keyboard support, and `prefers-reduced-motion` handling.
 
@@ -53,7 +56,7 @@ pnpm build-storybook  # static build to storybook-static/
 Components read from the Zustand store, so each story seeds the state it needs
 declaratively via a `parameters.atlas` patch that a `beforeEach` in
 `.storybook/preview.tsx` applies before render. Nothing is mocked — the stories
-stay fully interactive (follow "connects to" chips, type in search, toggle a
+stay fully interactive (follow a genre's connections, type in search, toggle a
 family filter), and the `@storybook/addon-a11y` addon runs accessibility checks on
 every story. Start with **Overview / Detail Panel** and **Overview / List
 Experience**.
@@ -63,21 +66,29 @@ Experience**.
 ```
 src/
   data/
-    genres.ts        # the 31-genre dataset (source of truth; spotifyId left null)
-    families.ts      # 8 families: colors, blurbs, cluster centroids
+    genres.ts        # the 31 genres: name, family, tempo, tracks, history
+    profiles.ts      # what defines each genre: drums, bass, harmony, vocals, ...
+    links.ts         # every link between two genres, its kind and the reason
+    loops.ts         # the notes and drum patterns of each genre's loop
+    families.ts      # 8 families: colours, descriptions, main genre
+    graph.ts         # lookups built from the files above
     spotifyIds.ts    # resolved Spotify track IDs (keyed by genre, examples order)
     atlas.ts         # genres + resolved IDs, merged for display
-    graph.ts         # unique edges, neighbor adjacency, deterministic 3D layout
-  scene/             # the react-three-fiber scene
-    Atlas.tsx        # the <Canvas>; composes everything below
-    Starfield, Nebulae, Constellations, GenreStars, CameraController, Effects
-    emphasis.ts      # focus/dim math, polled per-frame (no re-renders on hover)
-  ui/                # DOM overlay: DetailPanel, SpotifyEmbed, SynthButton,
-                     # SearchBox, FamilyLegend, Brand, Intro, ViewToggle, GenreList
+  scene/             # the 3D map
+    Atlas.tsx        # the <Canvas> and the names over it
+    Director.tsx     # each frame: where everything is, how bright, and the names
+    Rig.tsx          # the camera
+    layouts.ts       # where genres sit in each look
+    focusLayout.ts   # where genres sit when one is open
+    Genres.tsx, Surroundings.tsx, Effects.tsx, shaders.ts   # drawing
+    stage.ts         # the live numbers that the files above share
+  ui/                # page controls: panel, search, switches, list view
   audio/
-    synth.ts         # Tone.js engine (lazy) + public API
-    builders.ts      # a signature-loop builder for each of the 31 genres
-  state/store.ts     # Zustand store (selection, hover, filter, view, synth state)
+    render.ts        # turns a loop into audio, one track per layer
+    drums.ts, voices.ts, sounds.ts, dsp.ts   # the synthesizer
+    render.worker.ts # runs render.ts off the main thread
+    player.ts        # playback, solo and mute
+  state/store.ts     # Zustand store (open genre, hover, filter, view, player)
 scripts/
   resolve-spotify.ts # regenerate spotifyIds.ts from the official Spotify Web API
 ```
@@ -113,5 +124,7 @@ auto-detects Vite. `pnpm build` → `dist/`.
 ## Notes
 
 Genre boundaries in electronic music are debated and overlapping. The families and
-`related` links here are a reasonable, teachable structure — not a definitive
-taxonomy — and are presented to users as such.
+links here are a reasonable way to teach them, not a definitive taxonomy.
+
+The loops are original. They show how each style is put together and do not copy any
+track.

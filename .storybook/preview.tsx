@@ -19,13 +19,17 @@ const ATLAS_DEFAULTS = {
   selectedId: null,
   hoveredId: null,
   familyFilter: null,
-  area: null,
   introSeen: false,
   reducedMotion: false,
   webglOk: true,
-  view: "atlas" as const,
+  view: "galaxy" as const,
+  labelMode: "core" as const,
+  panelTab: "sound" as const,
   searchOpen: false,
-  synthId: null,
+  playing: null,
+  loading: null,
+  muted: [],
+  solo: null,
 };
 
 const preview: Preview = {

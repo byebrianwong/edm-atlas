@@ -1,80 +1,117 @@
 /**
- * Screen-space de-overlap for the tappable star names shown when a touch user
- * zooms into an area. Every name starts just under its star; when that spot
- * collides with a name already placed, it tries above, right, then left. A
- * name with no free spot is marked crowded (drawn faint and not tappable), so
- * the names you can read are also the ones a tap will hit.
+ * Keeps names from covering each other in the overview. Each name starts under its
+ * genre. If that spot is taken it tries the others in turn, ending with spots
+ * further away.
  */
-
-/** 0 below, 1 above, 2 right, 3 left of the star. */
-export type Slot = 0 | 1 | 2 | 3;
 
 export type LabelBox = {
   id: string;
-  /** star position on screen, CSS px */
+  /** The genre's position and radius on screen, px. */
   x: number;
   y: number;
-  /** text size (without the tap padding), CSS px */
+  r: number;
+  /** Label size, px. */
   w: number;
   h: number;
-  /** the slot used last frame, kept while it stays free so names don't jump */
-  prev: Slot;
+  /** Spot used last frame. */
+  prev: number;
 };
 
-const GAP_Y = 16; // star center → text center, below/above
-const GAP_X = 12; // star center → text edge, right/left
-const PAD = 2; // breathing room between two names
+type SpotRule = [dx: number, dy: number, far: number];
+// dx, dy: which side of the genre. far: extra distance, in label heights.
+const SPOTS: SpotRule[] = [
+  [0, 1, 0],
+  [0, -1, 0],
+  [1, 0, 0],
+  [-1, 0, 0],
+  [0.6, 1, 0],
+  [-0.6, 1, 0],
+  [0.6, -1, 0],
+  [-0.6, -1, 0],
+  [0, 1, 1.1],
+  [0, -1, 1.1],
+  [0.8, 1, 1],
+  [-0.8, 1, 1],
+  [0.8, -1, 1],
+  [-0.8, -1, 1],
+  [0, 1, 2.2],
+  [0, -1, 2.2],
+  [1, 0.8, 1.6],
+  [-1, 0.8, 1.6],
+  [1, -0.8, 1.6],
+  [-1, -0.8, 1.6],
+  [1, 0, 0.9],
+  [-1, 0, 0.9],
+  [0, 1, 3.4],
+  [0, -1, 3.4],
+  [1, 0.9, 2.8],
+  [-1, 0.9, 2.8],
+  [1, -0.9, 2.8],
+  [-1, -0.9, 2.8],
+  [0.7, 1, 4.5],
+  [-0.7, 1, 4.5],
+  [0.7, -1, 4.5],
+  [-0.7, -1, 4.5],
+];
 
-/** Offset of the text center from the star for a slot. */
-export function slotOffset(slot: Slot, w: number): [number, number] {
-  switch (slot) {
-    case 0:
-      return [0, GAP_Y];
-    case 1:
-      return [0, -GAP_Y];
-    case 2:
-      return [w / 2 + GAP_X, 0];
-    case 3:
-      return [-(w / 2 + GAP_X), 0];
-  }
+/** The first eight spots touch the genre. The rest are further away. */
+const NEAR = 8;
+
+/** Centre of the label relative to the genre, for one of the spots. */
+export function spotOffset(spot: number, b: Pick<LabelBox, "r" | "w" | "h">): [number, number] {
+  const [dx, dy, far] = SPOTS[spot];
+  const gap = 4;
+  const x = dy === 0 ? dx * (b.r + gap + 2 + b.w / 2 + far * b.h) : dx * (b.w / 2 + b.r * 0.4);
+  return [x, dy * (b.r + gap + b.h / 2 + far * b.h)];
 }
 
-type Rect = { l: number; t: number; r: number; b: number };
-
-function rectAt(b: LabelBox, slot: Slot): Rect {
-  const [dx, dy] = slotOffset(slot, b.w);
-  const cx = b.x + dx;
-  const cy = b.y + dy;
-  return {
-    l: cx - b.w / 2 - PAD,
-    r: cx + b.w / 2 + PAD,
-    t: cy - b.h / 2 - PAD,
-    b: cy + b.h / 2 + PAD,
-  };
-}
-
+export type Rect = { l: number; t: number; r: number; b: number };
 const hits = (a: Rect, b: Rect) => a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b;
 
 /**
- * Greedy placement. `boxes` must be in priority order (most important first);
- * earlier names keep their preferred spot and later ones work around them.
- * Returns each id's slot, or null when every slot is taken (crowded).
+ * `boxes` must be sorted with the most important first; those keep the best spots.
+ * Names stay inside `area` and off anything in `taken`. Returns the spot for each
+ * id, or null if every spot was taken.
  */
-export function placeLabels(boxes: LabelBox[]): Map<string, Slot | null> {
-  const placed: Rect[] = [];
-  const out = new Map<string, Slot | null>();
+export function placeLabels(
+  boxes: LabelBox[],
+  area: Rect,
+  taken: Rect[],
+): Map<string, number | null> {
+  const names: Rect[] = [...taken];
+  const dots = boxes.map((b) => ({
+    id: b.id,
+    rect: { l: b.x - b.r * 0.7, r: b.x + b.r * 0.7, t: b.y - b.r * 0.7, b: b.y + b.r * 0.7 },
+  }));
+  const out = new Map<string, number | null>();
   for (const b of boxes) {
-    const order: Slot[] = [b.prev, 0, 1, 2, 3];
-    let chosen: Slot | null = null;
-    for (const slot of order) {
-      const r = rectAt(b, slot);
-      if (!placed.some((p) => hits(p, r))) {
-        chosen = slot;
-        placed.push(r);
-        break;
+    const at = (spot: number, pad: number): Rect => {
+      const [dx, dy] = spotOffset(spot, b);
+      return {
+        l: b.x + dx - b.w / 2 - pad,
+        r: b.x + dx + b.w / 2 + pad,
+        t: b.y + dy - b.h / 2 - pad,
+        b: b.y + dy + b.h / 2 + pad,
+      };
+    };
+    const find = (from: number, to: number, avoidDots: boolean): number | null => {
+      for (let k = from; k < to; k++) {
+        // Moving to a better spot needs some room to spare. Without that, a name on
+        // the edge between two spots would flicker back and forth.
+        const rect = at(k, k === b.prev ? 2 : 7);
+        if (rect.l < area.l || rect.r > area.r || rect.t < area.t || rect.b > area.b) continue;
+        if (names.some((n) => hits(n, rect))) continue;
+        if (avoidDots && dots.some((d) => d.id !== b.id && hits(d.rect, rect))) continue;
+        return k;
       }
-    }
-    out.set(b.id, chosen);
+      return null;
+    };
+    // Never cover another name. Covering another genre's dot is better than sitting
+    // far from your own, because then it is unclear whose name it is.
+    const end = SPOTS.length;
+    const spot = find(0, NEAR, true) ?? find(0, NEAR, false) ?? find(NEAR, end, true) ?? find(NEAR, end, false);
+    if (spot !== null) names.push(at(spot, 2));
+    out.set(b.id, spot);
   }
   return out;
 }

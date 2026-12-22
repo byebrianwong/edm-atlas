@@ -3,7 +3,7 @@ import Intro from "./Intro";
 
 /**
  * The first-load welcome overlay. It explains the controls and fades out when
- * the visitor hits "Enter the atlas" (or selects their first star). Once
+ * the visitor hits "Enter the atlas" (or opens their first genre). Once
  * `introSeen` flips true it renders nothing.
  */
 const meta = {

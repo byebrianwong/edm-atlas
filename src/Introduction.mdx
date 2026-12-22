@@ -4,23 +4,23 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 # EDM Atlas — Component Library
 
-**EDM Atlas** is a 3D star map for exploring electronic dance music: 31 subgenres
-across 8 families, each a star you can fly to, hear, and trace to its neighbors.
+**EDM Atlas** is a 3D map for exploring electronic dance music: 31 genres in 8
+families. Open a genre to hear what it is made of, see every genre it connects to,
+and read why they are related.
 
-This Storybook documents the **DOM layer** — the brand, search, legend, detail
-panel, list view, and the small building blocks they're made of. The 3D scene
-(three.js / react-three-fiber) lives on its own canvas and isn't storied here;
-everything you see in these stories is the real, accessible HUD.
+This Storybook covers the **page controls**: the panel, the list view, search, the
+switches along the edges, and the parts they are made of. The 3D map draws on its
+own canvas and has no stories.
 
 ## Where to start
 
-- **Overview / Detail Panel** — the centerpiece. Family chip, BPM, signature
-  elements, two Spotify players, the synth demo, and live "connects to" chips.
-- **Overview / List Experience** — the full no-WebGL flow wired together: search,
-  toggle, the genre grid, and the panel, exactly as `App` composes them.
-- **HUD** — the floating chrome: brand, search, view toggle, family legend,
-  controls hint, intro overlay, loader.
-- **Components** — the leaf pieces: the Spotify embed and the synth button.
+- **Overview / Detail Panel**: the main piece. It has tabs for a genre's sound, its
+  connections and its tracks.
+- **Overview / List Experience**: the full version without 3D, with search, the view
+  switcher, the genre grid and the panel together.
+- **HUD**: the controls over the map: logo, search, view switcher, names switch,
+  family filter, line key, controls hint, intro and loader.
+- **Components**: the smallest parts: the Spotify player and the play button.
 
 ## How the stories work
 

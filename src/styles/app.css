@@ -12,76 +12,176 @@
   touch-action: none;
 }
 
-/* hover label floating above a star (drei <Html>) */
-.star-label {
-  transform: translateY(-150%);
+/* ---- genre names over the map ----
+   React creates these; the frame loop sets transform, opacity and visibility. */
+.map-labels {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+.map-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  opacity: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 1px;
-  padding: 6px 11px;
-  border-radius: 11px;
-  background: rgba(7, 10, 20, 0.72);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  border: 1px solid var(--line-bright);
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.005em;
   white-space: nowrap;
-  box-shadow: 0 10px 32px -12px rgba(0, 0, 0, 0.8);
+  color: var(--c);
+  text-shadow:
+    0 0 3px rgba(2, 3, 9, 0.95),
+    0 1px 10px rgba(2, 3, 9, 0.9);
+  will-change: transform, opacity;
+  -webkit-user-select: none;
   user-select: none;
 }
-.star-label__name {
+/* a larger area to tap than the text itself */
+.map-label::after {
+  content: "";
+  position: absolute;
+  inset: -6px -5px;
+}
+.map-label:hover {
+  color: #fff;
+}
+.map-label small {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 13px;
+  letter-spacing: 0;
+  color: var(--ink-dim);
+}
+.map-label.is-core {
+  font-size: 15px;
+  line-height: 19px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: #fff;
+}
+.map-label.is-open {
+  font-size: 22px;
+  line-height: 27px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #fff;
+}
+.map-label.is-linked {
+  font-size: 13.5px;
+  line-height: 17px;
+  font-weight: 600;
+  color: #fff;
+}
+.map-label.is-linked small {
+  color: var(--c);
+}
+.map-label.is-family {
+  font-size: 12px;
+  font-weight: 500;
+}
+.map-labels--sequencer .map-label:not(.is-open, .is-linked) {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ink-dim);
+}
+.map-labels--sequencer .map-label.is-core:not(.is-open, .is-linked) {
+  font-weight: 600;
+  color: #fff;
+}
+
+.map-year {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: #a9b4ff;
+}
+
+/* card for the genre under the pointer */
+.map-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(300px, calc(100vw - 24px));
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 11px 14px 12px;
+  border-radius: 12px;
+  background: rgba(8, 10, 18, 0.93);
+  border: 1px solid color-mix(in srgb, var(--c, #8ea2ff) 45%, transparent);
+  box-shadow: 0 16px 44px -14px rgba(0, 0, 0, 0.9);
+}
+.map-card:empty {
+  display: none;
+}
+.map-card__name {
   font-family: var(--font-display);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.01em;
-  color: var(--ink);
 }
-.star-label__fam {
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-/* ambient always-on star name (family / all title modes) — opacity is driven
-   per-frame from the scene, so it fades and dims in lockstep with its star */
-.star-name {
-  transform: translateY(122%);
-  font-family: var(--font-display);
+.map-card__meta {
   font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-  user-select: none;
-  text-shadow:
-    0 1px 3px rgba(2, 4, 10, 0.95),
-    0 0 14px rgba(2, 4, 10, 0.85);
-  will-change: opacity;
+  color: var(--c);
+}
+.map-card__text {
+  margin-top: 4px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-dim);
 }
 
-/* tappable star name (touch: zoomed into an area). The padding grows the tap
-   target around the text; the shift keeps the text where .star-name puts it,
-   just under its star. */
-.star-name--tap {
-  display: block;
-  padding: 9px 10px;
-  margin: 0;
-  border: 0;
-  background: none;
-  font-size: 12px;
-  line-height: 1.2;
-  transform: translateY(16px);
-  transition: transform 0.18s var(--ease);
-  pointer-events: auto;
-  touch-action: none;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-.star-name--tap:active {
-  filter: brightness(1.35);
-}
-.star-name--tap:focus-visible {
-  outline: 1px solid currentColor;
-  outline-offset: -4px;
-  border-radius: 8px;
+@media (max-width: 680px) {
+  .map-label {
+    font-size: 11px;
+    line-height: 14px;
+  }
+  .map-label.is-core {
+    font-size: 13px;
+    line-height: 16px;
+  }
+  .map-label.is-open {
+    font-size: 15.5px;
+    line-height: 19px;
+  }
+  .map-label.is-linked {
+    font-size: 11.5px;
+    line-height: 14px;
+  }
+  .map-label.is-family {
+    font-size: 11px;
+    line-height: 13px;
+  }
+  .map-label small {
+    display: none;
+  }
+  .map-labels--sequencer .map-label:not(.is-open, .is-linked) {
+    font-size: 10.5px;
+    line-height: 13px;
+  }
+  /* discs sit close together on phones, so long names wrap */
+  .map-labels--sequencer .map-label:not(.is-open, .is-linked, .is-family) {
+    max-width: 94px;
+    white-space: normal;
+    text-align: center;
+    line-height: 12px;
+  }
+  .map-label::after {
+    inset: -7px -4px;
+  }
 }

@@ -7,9 +7,9 @@ import DetailPanel from "./DetailPanel";
 
 /**
  * The complete no-WebGL experience, wired together exactly as `App` composes it
- * for the list view: brand, search, the Atlas/List toggle, the genre grid, and
+ * for the list view: brand, search, the view switcher, the genre grid, and
  * the detail panel. Everything is interactive — search with `/`, click a card to
- * open a genre, follow its "Connects to" chips, close with `Esc`.
+ * open a genre, follow its connections, close with `Esc`.
  */
 const meta = {
   title: "Overview/List Experience",

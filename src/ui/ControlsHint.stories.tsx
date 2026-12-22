@@ -2,9 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import ControlsHint from "./ControlsHint";
 
 /**
- * The subtle bottom-center "drag / scroll / click" hint. It only appears after
- * the intro is dismissed and before the first genre is opened, so it needs
- * `introSeen: true` and `selectedId: null` to show.
+ * A reminder of the mouse controls, bottom right. It shows after the intro is
+ * closed and while no genre is open. It is hidden on touch screens and on windows
+ * narrower than 1320px.
  */
 const meta = {
   title: "HUD/Controls Hint",

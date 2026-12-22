@@ -1,15 +1,14 @@
 import { useAtlas } from "../state/store";
 import { FAMILIES } from "../data/families";
 
-/** Bottom-left family legend that doubles as a filter: click a family to dim
- *  everything else; click again to clear. */
+/** The eight families and their colours. Click one to zoom in on it and name all of
+ *  its genres; click it again to go back. */
 export default function FamilyLegend() {
   const familyFilter = useAtlas((s) => s.familyFilter);
   const toggle = useAtlas((s) => s.toggleFamilyFilter);
 
   return (
     <div className="legend" role="group" aria-label="Filter by family">
-      <span className="legend__title mono">FAMILIES</span>
       <div className="legend__items">
         {FAMILIES.map((f) => {
           const active = familyFilter === f.id;

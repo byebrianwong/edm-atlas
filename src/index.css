@@ -13,8 +13,9 @@
   --bg: #05060a;
   --bg-deep: #03040a;
   --ink: #eaeefb;
+  --ink-soft: rgba(234, 238, 251, 0.82);
   --ink-dim: rgba(234, 238, 251, 0.66);
-  --ink-faint: rgba(234, 238, 251, 0.4);
+  --ink-faint: rgba(234, 238, 251, 0.5);
   --ink-ghost: rgba(234, 238, 251, 0.16);
 
   /* lines + glass */
@@ -27,6 +28,8 @@
 
   /* a neutral accent used where no family color applies */
   --accent: #8ea2ff;
+
+  --panel-w: min(94vw, 432px);
 
   --radius: 16px;
   --radius-sm: 11px;
