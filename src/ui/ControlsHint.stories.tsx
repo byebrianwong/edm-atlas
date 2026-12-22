@@ -12,6 +12,8 @@ const meta = {
   parameters: {
     layout: "fullscreen",
     atlas: { introSeen: true, selectedId: null },
+    // Chromatic captures at 1200px by default, where this is hidden.
+    chromatic: { modes: { wide: { viewport: 1440 } } },
   },
 } satisfies Meta<typeof ControlsHint>;
 

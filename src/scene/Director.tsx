@@ -6,7 +6,7 @@ import { CORE_IDS, GENRE_IDS, INDEX, NEIGHBORS } from "../data/graph";
 import { GENRE_BY_ID } from "../data/genres";
 import { LINKS } from "../data/links";
 import { hashId } from "../lib/random";
-import { insets } from "../state/insets";
+import { insets, PHONE_MAX } from "../state/insets";
 import { useAtlas, type Look } from "../state/store";
 import { LABEL_GAP, focusLayout, type FocusSizes, type Placed } from "./focusLayout";
 import { YEAR_TICKS, isTall, layoutFor, yearMark } from "./layouts";
@@ -156,7 +156,7 @@ export default function Director() {
     const t = state.clock.elapsedTime;
     const { width: W, height: H } = size;
     const tall = isTall(W / H);
-    const phone = W <= 680;
+    const phone = W <= PHONE_MAX;
     const layout = layoutFor(look, tall);
     const sel = s.selectedId;
     const pose = stage.focusPose;

@@ -4,13 +4,13 @@ import { FAMILY_BY_ID } from "../data/families";
 import type { Genre } from "../data/genres";
 import { CONNECTIONS } from "../data/graph";
 import { BEAT_HINT, BEAT_LABEL, PROFILES } from "../data/profiles";
-import { setInsets } from "../state/insets";
+import { PHONE_MAX, setInsets } from "../state/insets";
 import { useAtlas, type PanelTab } from "../state/store";
 import ConnectionsTab from "./ConnectionsTab";
 import SoundTab from "./SoundTab";
 import TracksTab from "./TracksTab";
 
-const PHONE = "(max-width: 680px)";
+const PHONE = `(max-width: ${PHONE_MAX}px)`;
 /** Share of the screen the panel covers on a phone. Matches .panel in ui.css. */
 const SHEET = 0.5;
 
@@ -41,20 +41,20 @@ function Facts({ g }: { g: Genre }) {
         <dt>Tempo</dt>
         <dd>
           {g.bpm[0]}–{g.bpm[1]} <small>BPM</small>
+          <span className="facts__tempo" aria-hidden>
+            <i style={{ left: along(g.bpm[0]), right: `calc(100% - ${along(g.bpm[1])})` }} />
+          </span>
         </dd>
-        <span className="facts__tempo" aria-hidden>
-          <i style={{ left: along(g.bpm[0]), right: `calc(100% - ${along(g.bpm[1])})` }} />
-        </span>
       </div>
       <div>
         <dt>Beat</dt>
         <dd>{BEAT_LABEL[p.beat]}</dd>
-        <span className="facts__sub">{BEAT_HINT[p.beat]}</span>
+        <dd className="facts__sub">{BEAT_HINT[p.beat]}</dd>
       </div>
       <div>
         <dt>Began</dt>
         <dd>{p.era}</dd>
-        <span className="facts__sub">{p.place}</span>
+        <dd className="facts__sub">{p.place}</dd>
       </div>
     </dl>
   );

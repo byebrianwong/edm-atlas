@@ -454,10 +454,11 @@
   font-weight: 500;
   color: var(--ink-dim);
 }
-.facts__sub {
-  display: block;
+.facts .facts__sub {
   margin-top: 3px;
+  font-family: inherit;
   font-size: 11.5px;
+  font-weight: inherit;
   line-height: 1.35;
   color: var(--ink-dim);
 }
@@ -1209,18 +1210,30 @@
     gap: 12px;
   }
 }
-@media (max-width: 980px) {
+@media (max-width: 860px) {
+  .brand__text {
+    display: none;
+  }
+}
+/* An open panel takes 450px, so the header drops its text sooner. */
+@media (max-width: 1300px) {
+  .has-panel .brand__text {
+    display: none;
+  }
+}
+@media (max-width: 1160px) {
   .has-panel .viewtoggle button span,
-  .has-panel .brand__text,
   .has-panel .search__trigger span,
   .has-panel .search__trigger kbd {
     display: none;
   }
+}
+@media (max-width: 980px) {
   .linekey__note {
     display: none !important;
   }
 }
-@media (max-width: 680px) {
+@media (max-width: 800px) {
   .app.has-panel {
     --panel-space: 0px;
   }
