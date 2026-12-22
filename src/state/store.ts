@@ -1,80 +1,113 @@
 /**
- * Global UI state (Zustand). One selected genre drives the camera + detail
- * panel; one hovered genre drives the constellation highlight. Family filter
- * dims everything outside a chosen family. Synth state mirrors the audio engine.
+ * Global UI state (Zustand). One selected genre drives the map and the panel; one
+ * hovered genre drives the highlight. The audio fields mirror the player.
  */
 
 import { create } from "zustand";
-import { GENRE_BY_ID, type FamilyId } from "../data/genres";
+import type { FamilyId } from "../data/genres";
+import type { StemId } from "../data/loops";
+import type { PlayerStatus } from "../audio/player";
 
-export type View = "atlas" | "list";
+/** The three looks of the map. */
+export type Look = "galaxy" | "sequencer" | "timeline";
+export type View = Look | "list";
+export const VIEWS: View[] = ["galaxy", "sequencer", "timeline", "list"];
 
-// How many star titles stay visible:
-//  - "hover":  only the star under the cursor is named
-//  - "family": opening a constellation names every genre in that family
-//  - "all":    every star is named, always
-export type LabelMode = "hover" | "family" | "all";
+/** Which names the map shows: one core genre per family, or every genre. */
+export type LabelMode = "core" | "all";
+
+export type PanelTab = "sound" | "connections" | "tracks";
 
 interface AtlasState {
   selectedId: string | null;
   hoveredId: string | null;
   familyFilter: FamilyId | null;
-  // Touch "zoom into an area" step: the first tap on the map flies the camera
-  // to that family's cluster and names every star (there's no hover on a phone,
-  // so this is how you see what you're about to open). Null = not zoomed in.
-  area: FamilyId | null;
   introSeen: boolean;
   reducedMotion: boolean;
   webglOk: boolean;
   view: View;
   labelMode: LabelMode;
+  panelTab: PanelTab;
   searchOpen: boolean;
-  synthId: string | null; // genre whose synth demo is currently playing
+  playing: string | null; // genre whose loop is playing
+  loading: string | null; // genre whose loop is being prepared
+  muted: StemId[]; // layers switched off
+  solo: StemId | null; // the only layer playing, if one is soloed
 
   select: (id: string | null) => void;
   hover: (id: string | null) => void;
   setFamilyFilter: (f: FamilyId | null) => void;
   toggleFamilyFilter: (f: FamilyId) => void;
-  setArea: (f: FamilyId | null) => void;
   dismissIntro: () => void;
   setReducedMotion: (v: boolean) => void;
   setWebglOk: (v: boolean) => void;
   setView: (v: View) => void;
   setLabelMode: (m: LabelMode) => void;
+  setPanelTab: (t: PanelTab) => void;
   setSearchOpen: (v: boolean) => void;
-  setSynthId: (id: string | null) => void;
+  setPlayer: (s: PlayerStatus) => void;
+  toggleMute: (s: StemId) => void;
+  toggleSolo: (s: StemId) => void;
+}
+
+const VIEW_KEY = "edm-atlas:view";
+
+/** Start on the look named in the address (?look=timeline), else the last one used. */
+function initialView(): View {
+  try {
+    const asked = new URLSearchParams(window.location.search).get("look");
+    const saved = window.localStorage.getItem(VIEW_KEY);
+    return VIEWS.find((v) => v === asked) ?? VIEWS.find((v) => v === saved) ?? "galaxy";
+  } catch {
+    return "galaxy"; // storage is blocked in some private windows
+  }
 }
 
 export const useAtlas = create<AtlasState>((set) => ({
   selectedId: null,
   hoveredId: null,
   familyFilter: null,
-  area: null,
   introSeen: false,
   reducedMotion: false,
   webglOk: true,
-  view: "atlas",
-  labelMode: "hover",
+  view: initialView(),
+  labelMode: "core",
+  panelTab: "sound",
   searchOpen: false,
-  synthId: null,
+  playing: null,
+  loading: null,
+  muted: [],
+  solo: null,
 
-  // While zoomed into an area, opening a genre moves the area to that genre's
-  // cluster, so closing its panel lands back on the names around it.
-  select: (id) =>
-    set((s) => ({
-      selectedId: id,
-      area: id && s.area ? (GENRE_BY_ID[id]?.family ?? s.area) : s.area,
-    })),
+  select: (id) => set({ selectedId: id, hoveredId: null }),
   hover: (id) => set({ hoveredId: id }),
   setFamilyFilter: (f) => set({ familyFilter: f }),
-  toggleFamilyFilter: (f) =>
-    set((s) => ({ familyFilter: s.familyFilter === f ? null : f })),
-  setArea: (f) => set({ area: f }),
+  toggleFamilyFilter: (f) => set((s) => ({ familyFilter: s.familyFilter === f ? null : f })),
   dismissIntro: () => set({ introSeen: true }),
   setReducedMotion: (v) => set({ reducedMotion: v }),
   setWebglOk: (v) => set({ webglOk: v }),
-  setView: (v) => set({ view: v }),
+  setView: (v) => {
+    try {
+      window.localStorage.setItem(VIEW_KEY, v);
+    } catch {
+      // Not being able to save the choice is fine.
+    }
+    set({ view: v });
+  },
   setLabelMode: (m) => set({ labelMode: m }),
+  setPanelTab: (t) => set({ panelTab: t }),
   setSearchOpen: (v) => set({ searchOpen: v }),
-  setSynthId: (id) => set({ synthId: id }),
+  setPlayer: ({ playing, loading }) => set({ playing, loading }),
+  toggleMute: (stem) =>
+    set((s) => ({
+      solo: null,
+      muted: s.muted.includes(stem) ? s.muted.filter((m) => m !== stem) : [...s.muted, stem],
+    })),
+  toggleSolo: (stem) => set((s) => ({ solo: s.solo === stem ? null : stem })),
 }));
+
+/** Which layers can be heard, given the mute and solo choices. */
+export function audibleStems(muted: StemId[], solo: StemId | null): Record<StemId, boolean> {
+  const on = (s: StemId) => (solo ? s === solo : !muted.includes(s));
+  return { drums: on("drums"), bass: on("bass"), harmony: on("harmony"), hook: on("hook") };
+}

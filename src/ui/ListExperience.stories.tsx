@@ -4,12 +4,27 @@ import SearchBox from "./SearchBox";
 import ViewToggle from "./ViewToggle";
 import GenreList from "./GenreList";
 import DetailPanel from "./DetailPanel";
+import { useAtlas } from "../state/store";
+
+/** The same wrapper as `App`. Its `has-panel` class moves the header aside. */
+function ListView() {
+  const open = useAtlas((s) => s.selectedId !== null);
+  return (
+    <div className={`app app--list${open ? " has-panel" : ""}`}>
+      <GenreList />
+      <Brand />
+      <SearchBox />
+      <ViewToggle />
+      <DetailPanel />
+    </div>
+  );
+}
 
 /**
  * The complete no-WebGL experience, wired together exactly as `App` composes it
- * for the list view: brand, search, the Atlas/List toggle, the genre grid, and
+ * for the list view: brand, search, the view switcher, the genre grid, and
  * the detail panel. Everything is interactive — search with `/`, click a card to
- * open a genre, follow its "Connects to" chips, close with `Esc`.
+ * open a genre, follow its connections, close with `Esc`.
  */
 const meta = {
   title: "Overview/List Experience",
@@ -23,15 +38,7 @@ const meta = {
       },
     },
   },
-  render: () => (
-    <>
-      <Brand />
-      <SearchBox />
-      <ViewToggle />
-      <GenreList />
-      <DetailPanel />
-    </>
-  ),
+  render: () => <ListView />,
 } satisfies Meta;
 
 export default meta;

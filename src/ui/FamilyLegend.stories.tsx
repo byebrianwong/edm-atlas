@@ -2,9 +2,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import FamilyLegend from "./FamilyLegend";
 
 /**
- * Bottom-left legend that doubles as a filter. Each chip is one of the eight
- * families; clicking it dims everything outside that family (and lights the chip
- * with its family glow), clicking again clears the filter.
+ * The eight families and their colours. Clicking one zooms the map in on it and
+ * names all of its genres. Clicking it again goes back.
  */
 const meta = {
   title: "HUD/Family Legend",
@@ -14,8 +13,8 @@ const meta = {
     docs: {
       description: {
         component:
-          "Anchored bottom-left over the 3D atlas. The active chip uses its " +
-          "family color for the border + glow; the rest dim to 42% opacity.",
+          "Part of the bar along the bottom of the map. The active family's chip " +
+          "is outlined in its colour and the rest are dimmed.",
       },
     },
   },

@@ -1,181 +1,93 @@
 /**
- * Graph + layout. Derives the unique undirected constellation edges from the
- * `related` arrays, builds neighbor adjacency, and computes a deterministic 3D
- * position for every genre: art-directed family centroids with members spread
- * on a jittered Fibonacci sphere around each centroid (anchors pulled toward
- * the bright core). Deterministic, so the atlas looks identical on every load.
+ * Turns the link list into lookups the map and panel can use: which genres a
+ * genre connects to, in which direction, and what the two have in common.
  */
 
-import { GENRES, GENRE_BY_ID, type Genre } from "./genres";
-import { FAMILY_BY_ID, FAMILY_IDS } from "./families";
-import type { FamilyId } from "./genres";
+import { GENRES, GENRE_BY_ID, type FamilyId, type Genre } from "./genres";
+import { FAMILIES } from "./families";
+import { LINKS, type GenreLink } from "./links";
+import { BEAT_LABEL, PROFILES } from "./profiles";
 
-export type Vec3 = [number, number, number];
-export type Edge = { source: string; target: string; cross: boolean };
-
-// ---- deterministic helpers -------------------------------------------------
-
-function hashId(s: string): number {
-  let h = 2166136261;
-  for (let i = 0; i < s.length; i++) {
-    h ^= s.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return h >>> 0;
-}
-function mulberry32(a: number): () => number {
-  return function () {
-    a |= 0;
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-function norm(v: Vec3): Vec3 {
-  const m = Math.hypot(v[0], v[1], v[2]) || 1;
-  return [v[0] / m, v[1] / m, v[2] / m];
-}
-// evenly distributed point i of n on a unit sphere
-function fibSphere(i: number, n: number): Vec3 {
-  const phi = Math.acos(1 - (2 * (i + 0.5)) / n);
-  const theta = Math.PI * (1 + Math.sqrt(5)) * (i + 0.5);
-  return [
-    Math.cos(theta) * Math.sin(phi),
-    Math.sin(theta) * Math.sin(phi),
-    Math.cos(phi),
-  ];
-}
-
-// ---- edges + adjacency -----------------------------------------------------
-
-export const EDGES: Edge[] = (() => {
-  const seen = new Set<string>();
-  const edges: Edge[] = [];
-  for (const g of GENRES) {
-    for (const r of g.related) {
-      const other = GENRE_BY_ID[r];
-      if (!other) continue;
-      const key = [g.id, r].sort().join("|");
-      if (seen.has(key)) continue;
-      seen.add(key);
-      edges.push({ source: g.id, target: r, cross: g.family !== other.family });
-    }
-  }
-  return edges;
-})();
-
-export const NEIGHBORS: Record<string, string[]> = (() => {
-  const m: Record<string, Set<string>> = {};
-  for (const g of GENRES) m[g.id] = new Set();
-  for (const e of EDGES) {
-    m[e.source].add(e.target);
-    m[e.target].add(e.source);
-  }
-  return Object.fromEntries(Object.entries(m).map(([k, v]) => [k, [...v]]));
-})();
-
-/** Star radius: foundational + well-connected genres render bigger. */
-export function starSize(g: Genre): number {
-  const degree = NEIGHBORS[g.id]?.length ?? 0;
-  return (0.95 + degree * 0.12) * (1 + (g.weight ?? 0) * 0.85);
-}
+/** Fixed order of genres. The map stores its per-genre data in this order. */
+export const GENRE_IDS = GENRES.map((g) => g.id);
+export const INDEX: Record<string, number> = Object.fromEntries(
+  GENRE_IDS.map((id, i) => [id, i]),
+);
 
 /**
- * The single "main" genre id of each family — its brightest, most foundational
- * star (the weighted anchor where one exists, else the best-connected member).
- * Ties resolve to the earliest-listed genre, keeping the pick deterministic.
- * Used to label one representative star per colored cluster in "family" mode.
+ * How a connected genre relates to the one you are looking at:
+ *  - "from":    the other genre came first and shaped this one
+ *  - "to":      this genre shaped the other one
+ *  - "similar": they sound alike, but neither came from the other
  */
-export const FAMILY_MAIN: Record<FamilyId, string> = (() => {
-  const out = {} as Record<FamilyId, string>;
-  for (const fid of FAMILY_IDS) {
-    const members = GENRES.filter((g) => g.family === fid);
-    if (members.length === 0) continue;
-    let best = members[0];
-    let bestSize = starSize(best);
-    for (const g of members.slice(1)) {
-      const sz = starSize(g);
-      if (sz > bestSize) {
-        best = g;
-        bestSize = sz;
-      }
-    }
-    out[fid] = best.id;
-  }
-  return out;
-})();
+export type Direction = "from" | "to" | "similar";
 
-// ---- layout ----------------------------------------------------------------
+export type Connection = {
+  id: string; // the other genre
+  dir: Direction;
+  link: GenreLink;
+};
 
-const SPREAD = 64; // distance from origin to each family centroid
+const byYear = (a: Connection, b: Connection) => PROFILES[a.id].born - PROFILES[b.id].born;
 
-export const FAMILY_CENTROIDS: Record<FamilyId, Vec3> = (() => {
-  const out = {} as Record<FamilyId, Vec3>;
-  for (const fid of FAMILY_IDS) {
-    const d = FAMILY_BY_ID[fid].dir;
-    const len = Math.hypot(d[0], d[1], d[2]);
-    out[fid] = len === 0 ? [0, 0, 0] : (norm(d).map((c) => c * SPREAD) as Vec3);
-  }
-  return out;
-})();
-
-export const POSITIONS: Record<string, Vec3> = (() => {
-  const pos: Record<string, Vec3> = {};
-  for (const fid of FAMILY_IDS) {
-    const members = GENRES.filter((g) => g.family === fid);
-    const centroid = FAMILY_CENTROIDS[fid];
-    const clusterR = 9 + members.length * 1.45;
-    members.forEach((g, i) => {
-      const rand = mulberry32(hashId(g.id));
-      const dir = norm([
-        ...fibSphere(i, members.length),
-      ] as Vec3);
-      // jitter direction a touch so it doesn't read as a perfect shell
-      const jitter: Vec3 = [
-        dir[0] + (rand() - 0.5) * 0.35,
-        dir[1] + (rand() - 0.5) * 0.35,
-        dir[2] + (rand() - 0.5) * 0.35,
-      ];
-      const nd = norm(jitter);
-      // anchors sit near the cluster core; others fill the volume
-      const isAnchor = (g.weight ?? 0) > 0;
-      const radius = isAnchor
-        ? clusterR * 0.16
-        : clusterR * (0.5 + 0.5 * rand());
-      pos[g.id] = [
-        centroid[0] + nd[0] * radius,
-        centroid[1] + nd[1] * radius,
-        centroid[2] + nd[2] * radius,
-      ];
+export const CONNECTIONS: Record<string, Connection[]> = Object.fromEntries(
+  GENRE_IDS.map((id) => {
+    const all = LINKS.flatMap((link): Connection[] => {
+      if (link.from !== id && link.to !== id) return [];
+      const other = link.from === id ? link.to : link.from;
+      const dir = link.kind === "kin" ? "similar" : link.from === id ? "to" : "from";
+      return [{ id: other, dir, link }];
     });
-  }
-  return pos;
-})();
+    return [id, all.sort(byYear)];
+  }),
+);
 
-/** How far each family's farthest star sits from its centroid — used to frame
- *  the camera on one cluster when you zoom into an area on touch. */
-export const FAMILY_RADIUS: Record<FamilyId, number> = (() => {
-  const out = {} as Record<FamilyId, number>;
-  for (const fid of FAMILY_IDS) {
-    const c = FAMILY_CENTROIDS[fid];
-    let r = 4;
-    for (const g of GENRES) {
-      if (g.family !== fid) continue;
-      const p = POSITIONS[g.id];
-      r = Math.max(r, Math.hypot(p[0] - c[0], p[1] - c[1], p[2] - c[2]));
-    }
-    out[fid] = r;
+export const NEIGHBORS: Record<string, Set<string>> = Object.fromEntries(
+  GENRE_IDS.map((id) => [id, new Set(CONNECTIONS[id].map((c) => c.id))]),
+);
+
+export const FAMILY_MEMBERS = Object.fromEntries(
+  FAMILIES.map((f) => [f.id, GENRES.filter((g) => g.family === f.id).map((g) => g.id)]),
+) as Record<FamilyId, string[]>;
+
+export const CORE_IDS = new Set(FAMILIES.map((f) => f.core));
+
+/** Everything that must be on screen when a genre is open: its family and its links. */
+export function neighborhood(id: string): string[] {
+  const g = GENRE_BY_ID[id];
+  return [...new Set([id, ...CONNECTIONS[id].map((c) => c.id), ...FAMILY_MEMBERS[g.family]])];
+}
+
+/** Short label for a connection, as seen from the open genre. */
+export function relationLabel(c: Connection): string {
+  if (c.dir === "similar") return "Similar sound";
+  if (c.link.kind === "branch") return c.dir === "from" ? "Grew out of" : "Led to";
+  return c.dir === "from" ? "Influenced by" : "Influenced";
+}
+
+/** Facts two genres share or differ on, worked out from the data. */
+export function compare(a: Genre, b: Genre): string[] {
+  const out: string[] = [];
+  const pa = PROFILES[a.id];
+  const pb = PROFILES[b.id];
+  out.push(
+    pa.beat === pb.beat
+      ? `Same beat: ${BEAT_LABEL[pa.beat].toLowerCase()}`
+      : `${BEAT_LABEL[pa.beat]} here, ${BEAT_LABEL[pb.beat].toLowerCase()} there`,
+  );
+  const lo = Math.max(a.bpm[0], b.bpm[0]);
+  const hi = Math.min(a.bpm[1], b.bpm[1]);
+  if (hi > lo) out.push(`Both work at ${lo}–${hi} BPM`);
+  else if (hi === lo) out.push(`Tempos meet at ${lo} BPM`);
+  else {
+    const d = b.typicalBpm - a.typicalBpm;
+    out.push(`${b.name} is about ${Math.abs(d)} BPM ${d > 0 ? "faster" : "slower"}`);
   }
   return out;
-})();
+}
 
-/** Rough radius of the whole scene — used to frame the overview camera. */
-export const SCENE_RADIUS = (() => {
-  let max = 1;
-  for (const id in POSITIONS) {
-    const p = POSITIONS[id];
-    max = Math.max(max, Math.hypot(p[0], p[1], p[2]));
-  }
-  return max;
-})();
+/** Star size: the well-connected and foundational genres are bigger. */
+export function starSize(g: Genre): number {
+  const degree = CONNECTIONS[g.id].length;
+  return (0.95 + degree * 0.1) * (1 + (g.weight ?? 0) * 0.7);
+}

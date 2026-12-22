@@ -2,7 +2,7 @@
  * Family metadata: the 8 clusters of the atlas. Each family owns a color
  * identity (star + glow + nebula tint), a one-line blurb, and a `dir` unit
  * vector that places its cluster centroid in 3D space. Related families sit
- * near each other so the cross-family `related` links read as bridges.
+ * near each other so the links between families read as bridges.
  */
 
 import type { FamilyId } from "./genres";
@@ -15,11 +15,13 @@ export type FamilyMeta = {
   nebula: string; // soft cluster backdrop tint
   blurb: string; // one-line description
   dir: [number, number, number]; // centroid direction (un-normalized is fine)
+  core: string; // the genre that stands for the family when only core names show
 };
 
 export const FAMILIES: FamilyMeta[] = [
   {
     id: "House",
+    core: "house",
     short: "House",
     color: "#22d3ee",
     glow: "#9bf6ff",
@@ -29,6 +31,7 @@ export const FAMILIES: FamilyMeta[] = [
   },
   {
     id: "Techno",
+    core: "techno",
     short: "Techno",
     color: "#a78bfa",
     glow: "#d6c7ff",
@@ -38,6 +41,7 @@ export const FAMILIES: FamilyMeta[] = [
   },
   {
     id: "Trance",
+    core: "trance",
     short: "Trance",
     color: "#2dd4bf",
     glow: "#9bffe9",
@@ -47,6 +51,7 @@ export const FAMILIES: FamilyMeta[] = [
   },
   {
     id: "Breakbeat & jungle",
+    core: "dnb",
     short: "Breaks",
     color: "#f59e0b",
     glow: "#ffd98a",
@@ -56,6 +61,7 @@ export const FAMILIES: FamilyMeta[] = [
   },
   {
     id: "Bass music",
+    core: "dubstep",
     short: "Bass",
     color: "#ec4899",
     glow: "#ffa6db",
@@ -65,6 +71,7 @@ export const FAMILIES: FamilyMeta[] = [
   },
   {
     id: "Hard dance",
+    core: "hardstyle",
     short: "Hard",
     color: "#fb5d5d",
     glow: "#ff9d9d",
@@ -74,6 +81,7 @@ export const FAMILIES: FamilyMeta[] = [
   },
   {
     id: "Global & trap-adjacent",
+    core: "amapiano",
     short: "Global",
     color: "#fbbf24",
     glow: "#ffe9a6",
@@ -83,6 +91,7 @@ export const FAMILIES: FamilyMeta[] = [
   },
   {
     id: "Retro / other",
+    core: "synthwave",
     short: "Retro",
     color: "#818cf8",
     glow: "#bcc3ff",

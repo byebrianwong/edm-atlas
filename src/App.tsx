@@ -4,7 +4,8 @@ import AtlasLoading from "./ui/AtlasLoading";
 import Brand from "./ui/Brand";
 import SearchBox from "./ui/SearchBox";
 import ViewToggle from "./ui/ViewToggle";
-import LabelSlider from "./ui/LabelSlider";
+import NamesToggle from "./ui/NamesToggle";
+import LineKey from "./ui/LineKey";
 import FamilyLegend from "./ui/FamilyLegend";
 import DetailPanel from "./ui/DetailPanel";
 import ArtistPage from "./ui/ArtistPage";
@@ -13,13 +14,13 @@ import Intro from "./ui/Intro";
 import GenreList from "./ui/GenreList";
 import { useReducedMotion } from "./hooks/useReducedMotion";
 import { detectWebGL } from "./lib/webgl";
-import { useAtlas } from "./state/store";
-import { subscribe, stopGenre } from "./audio/synth";
+import { audibleStems, useAtlas } from "./state/store";
+import { playGenre, setAudible, stopGenre, subscribe } from "./audio/player";
 import "./styles/app.css";
 import "./styles/ui.css";
 
 // The 3D scene pulls in three/r3f/drei/postprocessing — lazy-load it so the
-// intro + HUD paint immediately and the list-only (no-WebGL) path stays lean.
+// intro + controls paint immediately and the list-only (no-WebGL) path stays lean.
 const Atlas = lazy(() => import("./scene/Atlas"));
 
 export default function App() {
@@ -29,33 +30,42 @@ export default function App() {
   const selectedId = useAtlas((s) => s.selectedId);
   const introSeen = useAtlas((s) => s.introSeen);
   const dismissIntro = useAtlas((s) => s.dismissIntro);
-  const setSynthId = useAtlas((s) => s.setSynthId);
+  const setPlayer = useAtlas((s) => s.setPlayer);
+  const muted = useAtlas((s) => s.muted);
+  const solo = useAtlas((s) => s.solo);
 
   // WebGL support → fall back to the list view if absent.
   useEffect(() => {
     const ok = detectWebGL();
     useAtlas.getState().setWebglOk(ok);
-    if (!ok) useAtlas.getState().setView("list");
+    if (!ok) useAtlas.setState({ view: "list" }); // not setView: that would save it
   }, []);
 
-  // Mirror the audio engine's play-state into the store.
-  useEffect(() => subscribe(setSynthId), [setSynthId]);
+  // Keep the store and the audio player in step.
+  useEffect(() => subscribe(setPlayer), [setPlayer]);
+  useEffect(() => setAudible(audibleStems(muted, solo)), [muted, solo]);
 
-  // Opening a genre dismisses the intro; changing genres stops the prior demo.
+  // Opening a genre dismisses the intro.
   useEffect(() => {
     if (selectedId && !introSeen) dismissIntro();
   }, [selectedId, introSeen, dismissIntro]);
+
+  // If a loop is playing and you open another genre, the music moves there too.
+  // Closing the panel stops it.
   useEffect(() => {
-    stopGenre();
+    const { playing, loading } = useAtlas.getState();
+    if (!playing && !loading) return;
+    if (selectedId) void playGenre(selectedId);
+    else stopGenre();
   }, [selectedId]);
 
-  const showAtlas = webglOk && view === "atlas";
+  const showAtlas = webglOk && view !== "list";
   // The artist page is a full-screen route overlay; suppress the first-run intro
   // while it's up so a cold deep-link to /artist/:id isn't covered by it.
   const onArtistRoute = useLocation().pathname.startsWith("/artist/");
 
   return (
-    <div className="app">
+    <div className={`app app--${view}${selectedId ? " has-panel" : ""}`}>
       {showAtlas ? (
         <Suspense fallback={<AtlasLoading />}>
           <Atlas />
@@ -67,12 +77,13 @@ export default function App() {
       <Brand />
       <SearchBox />
       <ViewToggle />
-      {showAtlas && (
+      {showAtlas && !selectedId && (
         <div className="dock">
-          <LabelSlider />
+          <NamesToggle />
           <FamilyLegend />
         </div>
       )}
+      {showAtlas && <LineKey />}
       <DetailPanel />
       {showAtlas && !onArtistRoute && <ControlsHint />}
       {showAtlas && !onArtistRoute && <Intro />}
