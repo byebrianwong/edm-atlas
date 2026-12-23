@@ -91,7 +91,7 @@ export const ARTIST_SPOTIFY: Record<string, SpotifyArtistData> = {
     "tracks": [
       {
         "title": "Strobe",
-        "spotifyId": "5vTPFJOzgr6IzF11Kvjzls"
+        "spotifyId": "1sgyYCbGhkX3auLHCQ825G"
       },
       {
         "title": "Ghosts 'n' Stuff",
@@ -260,7 +260,7 @@ export const ARTIST_SPOTIFY: Record<string, SpotifyArtistData> = {
     "tracks": [
       {
         "title": "Spaceman",
-        "spotifyId": "0T64SYe5jQTQq57E6d94N3"
+        "spotifyId": "6ncf1sXo3uKK7GHgoiaeAk"
       },
       {
         "title": "Apollo",
@@ -464,7 +464,7 @@ export const ARTIST_SPOTIFY: Record<string, SpotifyArtistData> = {
     "tracks": [
       {
         "title": "Deep End",
-        "spotifyId": "7JdiXX87BugXUDhQ89GEc8"
+        "spotifyId": "3Ez1aIT6ljEWE0W3qNhl62"
       },
       {
         "title": "La Danza",
@@ -1562,7 +1562,7 @@ export const ARTIST_SPOTIFY: Record<string, SpotifyArtistData> = {
     "tracks": [
       {
         "title": "Promises",
-        "spotifyId": "7569Hbv0FUS7vjkdGvdgeZ"
+        "spotifyId": "7JyNZXBU6jNDAncJH593Zf"
       },
       {
         "title": "Me & You",
@@ -1828,7 +1828,7 @@ export const ARTIST_SPOTIFY: Record<string, SpotifyArtistData> = {
     "tracks": [
       {
         "title": "The Little Things",
-        "spotifyId": "6bC7spF0E7vVSFVN7DQ7dD"
+        "spotifyId": "3We3kH9fAQaCNtUVKjkDob"
       },
       {
         "title": "C'mon",
@@ -1874,7 +1874,7 @@ export const ARTIST_SPOTIFY: Record<string, SpotifyArtistData> = {
     "tracks": [
       {
         "title": "High You Are",
-        "spotifyId": "4YIoQqE50AdyG4BQafCi3u"
+        "spotifyId": "5MVoAPbkOo0sGbttESAMiL"
       },
       {
         "title": "Gemini",
@@ -2264,7 +2264,7 @@ export const ARTIST_SPOTIFY: Record<string, SpotifyArtistData> = {
     "tracks": [
       {
         "title": "La La Land",
-        "spotifyId": "5hYSsLVQ6Isk6YZrnsBj4E"
+        "spotifyId": "2McAMAKIdy2268vevQ5bUy"
       },
       {
         "title": "Flash",

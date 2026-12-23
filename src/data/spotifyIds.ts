@@ -10,10 +10,10 @@
 
 export const SPOTIFY_IDS: Record<string, (string | null)[]> = {
   "house": [
-    "3OrcEhLzxv1YX597jGjEI7",
+    "4dKi8v4oeEpGDz18UXF2E5",
     "0vryyKyxCFXT0gg670yNEw",
     "4t0UsYzmmmZRMTWn77jiGF",
-    "1SShxVVBeZBCY7WddnksPz",
+    "4QAKfScH8kLJTbJqhb2jp2",
     "5sJiLlgQKBL81QCTOkoLB5",
     "15DwFznkBJir7AK9PyMyRR",
     "51ODNNDZm21HU7wI7cccRr",
@@ -27,10 +27,10 @@ export const SPOTIFY_IDS: Record<string, (string | null)[]> = {
     "0aL5jEWqfIwNDB3tdzyzH4",
     "4zN21mbAuaD0WqtmaTZZeP",
     "7cyGxmLnHWlwt41cr2RZzG",
-    "5hYSsLVQ6Isk6YZrnsBj4E",
-    "7JdiXX87BugXUDhQ89GEc8",
+    "2McAMAKIdy2268vevQ5bUy",
+    "3Ez1aIT6ljEWE0W3qNhl62",
     "7jURkEKDVEm9sHueqUX0ko",
-    "3flWoQdYrWyqUsHbURIJby",
+    "3sh2q76qsc7yLkQNmHKfQf",
     "787Y2idwCU2Rk60Prv4wpr",
     "6Ea2oEzysv4UECGNxL1IEW"
   ],
@@ -44,7 +44,7 @@ export const SPOTIFY_IDS: Record<string, (string | null)[]> = {
     "1OeW24Ek3LEthuQz1UyYCj"
   ],
   "prog": [
-    "5vTPFJOzgr6IzF11Kvjzls",
+    "1sgyYCbGhkX3auLHCQ825G",
     "3v2oAQomhOcYCPPHafS3KV",
     "5jozNdKPygoaSZhPJMP3eD",
     "5UqCQaDshqbIk3pkhy4Pjg",
@@ -62,7 +62,7 @@ export const SPOTIFY_IDS: Record<string, (string | null)[]> = {
     "0yuJtvXsapVOQfNDYxQ5mw",
     "13epRnXCHBQTrkic0BfDgR",
     "4rjA5kJJWbwU1prXCvg6Fk",
-    "2yTjbIZDwHO41HIwDNPB8K",
+    "0aVrpFRLlrd5zVyPXWP3mS",
     "7hV8vZMezoQdSdvsi70Ioa"
   ],
   "futurehouse": [
@@ -77,11 +77,11 @@ export const SPOTIFY_IDS: Record<string, (string | null)[]> = {
   "bigroom": [
     "0A9mHc7oYUoCECqByV8cQR",
     "5AdIEMVaS9pZEE6is0mdqm",
-    "0T64SYe5jQTQq57E6d94N3",
+    "6ncf1sXo3uKK7GHgoiaeAk",
     "0KNYrJlQoXIUMatEyuwFlU",
     "4iD3msRl5hJUBEtrQwnR4k",
     "55SPQmrp0XawJSbBtPelaA",
-    "2bsyecmZCgdlsCZ3sWVZ99"
+    "1NZhs7J7Iw7crYCqFnxXvw"
   ],
   "basshouse": [
     "03IxJiB8ZOH9hEQZF5mCNY",
@@ -123,7 +123,7 @@ export const SPOTIFY_IDS: Record<string, (string | null)[]> = {
   "tropical": [
     "1I8tHoNBFTuoJAlh4hfVVE",
     "3NBDgwEAGMj0aKRsU8zoO9",
-    "4bAmAVdks2Y84VNVVLXFwN",
+    "00VZr9GntEUz3flARFrS5l",
     "4255amV4enzl28KAn16rUO",
     "1sQ6MIoJOmqBhwomBBLE9g",
     "3c8iiZGfEammKJuWTErE5x",
@@ -163,7 +163,7 @@ export const SPOTIFY_IDS: Record<string, (string | null)[]> = {
     "4v5EG2flB6MMrso1xbtY34"
   ],
   "dnb": [
-    "2utAuZWOq0Staky6RgtfLE",
+    "3W7DNPuueVjDUTgocI7WhJ",
     "0G7qyvqwjfMdHZn4RwiAdf",
     "04OxTCLGgDKfO0MMA2lcxv",
     "6LW3Z1GqbL78TIjfDyg4zp",
@@ -176,7 +176,7 @@ export const SPOTIFY_IDS: Record<string, (string | null)[]> = {
   ],
   "ukg": [
     "1n0MDSnWrdOWWRGZnRd7Ep",
-    "5fWkhoVosVf0sRlGS4P9y5",
+    "4sz1Eo19ayaSpMhnb865Fb",
     "0UzsDmdpw0Q14KU4hieQss",
     "2Np6ZbVFXfhlk3Oin6i92t",
     "1YGxSgWIWqxKuLLocPVxhC",
@@ -207,7 +207,7 @@ export const SPOTIFY_IDS: Record<string, (string | null)[]> = {
     "5tMgzjTvBno3TE6Yo1zUtv",
     "01fYzmjHLT81Cwvh8I3r9U",
     "56rRJNtJ9NiUU6fKkHdDDN",
-    "7569Hbv0FUS7vjkdGvdgeZ",
+    "7JyNZXBU6jNDAncJH593Zf",
     "5Z9gjSD3mglkexfM8QbGHo",
     "3507Teuh1vj1L5eMAJj80O",
     "32AV76N8GhpnJ74VoYfDGk",
@@ -224,24 +224,24 @@ export const SPOTIFY_IDS: Record<string, (string | null)[]> = {
     "1LeItUMezKA1HdCHxYICed",
     "2Th9BGKvfZG8bKQSACitwG",
     "05q78FY1IOa85XzPipVmvJ",
-    "01hOePkMROzuD5h3nq2JSO"
+    "1nZTjSyIWAnRWXEndrMPlH"
   ],
   "trap": [
     "097ivRfD5gBHjqhwEMifOT",
     "01XFgRZfZI7oBagNf1Loml",
     "0tAFy8LVdMQgW6A6Nq7olS",
     "67wkHfeE9pKUoElc2MHofG",
-    "4YIoQqE50AdyG4BQafCi3u",
+    "5MVoAPbkOo0sGbttESAMiL",
     "6cZYAreYA6W2pcyDwaS4V0",
     "1qm9MfTAoEixNPSqshHqfV",
-    "4FKRT4uPFx2L4exy9DCs1o",
+    "0dAfw35k2hBsnbSl74AVJF",
     "60tToQgGBi2ZxHLMqkcy5h"
   ],
   "meldubstep": [
     "2U0pVx4m1Kdm1Gsjjm6iq8",
     "49o6YjBAnjwPKLcXwIH53Z",
-    "7F1CiKqrY44kh5cDqwHOnx",
-    "4uZuF80Yw8KgW6d7wtmRlw",
+    "39glqzRVRAy4vq3PqeTGb8",
+    "72z7RB8u5lwcOzCy5O1FBH",
     "31cX56mMJcLXaTJljNxsu7",
     "4nkBL9MVNCSfUJpNHKeiyb",
     "2beZ579sBbQeEMyUVLhgK1",
@@ -253,7 +253,7 @@ export const SPOTIFY_IDS: Record<string, (string | null)[]> = {
     "3WS7spXVlbeC5kjePmHMQW",
     "2MoGw5gBiQLWhdfG6Gxklj",
     "13i1xqfyIJrM451izr3M01",
-    "6bC7spF0E7vVSFVN7DQ7dD",
+    "3We3kH9fAQaCNtUVKjkDob",
     "2x7yuFzNDoD2BABAlZEk2L"
   ],
   "hardstyle": [
@@ -261,7 +261,7 @@ export const SPOTIFY_IDS: Record<string, (string | null)[]> = {
     "2kkh8Z3tlBDY8jhT4bWrC6",
     "3iKcDwqwMf6O547uQcyjaO",
     "2QZj7flz7uz5GGPxL2w19C",
-    "6oR7gTT3UM4w0zW58W7OYU",
+    "2fQcm2pX0XQjOrLxAdYxJJ",
     "4dmjpz24ODZ4V5WernmGQ4",
     "1ZTM5hicrRxYxix4jcwIPY",
     "5Oh48t8W8xH1GTZ6fa6502"
@@ -271,7 +271,7 @@ export const SPOTIFY_IDS: Record<string, (string | null)[]> = {
     "3G1SVODcssMmS5YM5G3tun",
     "3SaQ1V2dHOrDyViaN1IEmz",
     "2sEeRKHVONJGERCwKCW2ix",
-    "4YApyBBCOnE0KSefgQQgjS",
+    "2B3TajzKvk5V398bVE0DmD",
     "6L931X4LbkLbvOpJp04YbE",
     "27R40llvf0YKPQAKoS9jNz"
   ],
@@ -295,7 +295,7 @@ export const SPOTIFY_IDS: Record<string, (string | null)[]> = {
     "5VGoJV02KbfPGhS764PwoH",
     "4qm0rzVQA3kqQ0yA7LkuFK",
     "7zJYbquljYLkTShkGhiBTX",
-    "71JcMmqaJ2rGxxTcufwkSg",
+    "21vYZmoBTqM2upLQbkN2dV",
     "2dTQe0W5KXs6TNVV7yi2oS",
     "5tpft20jhQvRlG3O7XfwWy",
     "5aIVCx5tnk0ntmdiinnYvw"
@@ -303,7 +303,7 @@ export const SPOTIFY_IDS: Record<string, (string | null)[]> = {
   "moombahton": [
     "3oZoXyU0SkDldgS7AcN4y4",
     "1VjBIt79eNkiIEsLExcBOa",
-    "6jgW3aGIRhVnZh5eLG0b3r",
+    "3hHHGdyYWicPh70Aexz5GA",
     "7hTA34zHD3gRagk4U5qB2i",
     "1lhpyjqKywDlNjw4nii2ZO"
   ],

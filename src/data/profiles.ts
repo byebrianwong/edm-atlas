@@ -535,7 +535,7 @@ export const PROFILES: Record<string, Profile> = {
     start: {
       title: "Original Nuttah",
       year: 1994,
-      note: "UK Apache's ragga vocal rides over chopped Amen breaks and a deep sub.",
+      note: "UK Apache's ragga vocal rides over chopped Amen breaks and a deep sub. The player has the artists' 2019 anniversary release.",
     },
   },
 

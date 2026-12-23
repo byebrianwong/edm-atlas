@@ -16,7 +16,8 @@ export const VIEWS: View[] = ["galaxy", "sequencer", "timeline", "list"];
 /** Which names the map shows: one core genre per family, or every genre. */
 export type LabelMode = "core" | "all";
 
-export type PanelTab = "sound" | "connections" | "tracks";
+/** The tabs of the genre panel, in the order they are shown. */
+export type PanelTab = "tracks" | "sound" | "connections";
 
 interface AtlasState {
   selectedId: string | null;
@@ -72,7 +73,7 @@ export const useAtlas = create<AtlasState>((set) => ({
   webglOk: true,
   view: initialView(),
   labelMode: "core",
-  panelTab: "sound",
+  panelTab: "tracks",
   searchOpen: false,
   playing: null,
   loading: null,
