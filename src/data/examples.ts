@@ -45,7 +45,7 @@ export const MORE_EXAMPLES: Record<string, ExtraTrack[]> = {
     { artist: "Duke Dumont", title: "Need U (100%)" },
     { artist: "Solomun", title: "Kackvogel" },
     { artist: "Gorgon City & DRAMA", title: "You've Done Enough", recent: true },
-    { artist: "Vintage Culture & Gabss", title: "Lost", recent: true },
+    { artist: "Chaos In The CBD & Isaac Aesili", title: "A Deeper Life", recent: true },
   ],
   prog: [
     { artist: "Kaskade", title: "Atmosphere" },
@@ -124,7 +124,7 @@ export const MORE_EXAMPLES: Record<string, ExtraTrack[]> = {
     { artist: "Boris Brejcha", title: "Gravity" },
     { artist: "Nina Kraviz", title: "Ghetto Kraviz" },
     { artist: "Carl Cox", title: "I Want You (Forever)" },
-    { artist: "Sara Landry & Shlømo", title: "Play With Me", recent: true },
+    { artist: "Sara Landry", title: "Legacy", recent: true },
     { artist: "I Hate Models", title: "Forever Melancholia", recent: true },
   ],
 
@@ -187,7 +187,7 @@ export const MORE_EXAMPLES: Record<string, ExtraTrack[]> = {
   ],
   jungle: [
     { artist: "M-Beat & General Levy", title: "Incredible" },
-    { artist: "LTJ Bukem", title: "Horizons" },
+    { artist: "LTJ Bukem", title: "Atlantis (I Need You)" },
     { artist: "Congo Natty", title: "Jungle Souljah" },
     { artist: "Nia Archives", title: "Forbidden Feelingz", recent: true },
     { artist: "SHERELLE", title: "With A Vengeance", recent: true },
@@ -249,7 +249,7 @@ export const MORE_EXAMPLES: Record<string, ExtraTrack[]> = {
     { artist: "D-Block & S-te-Fan", title: "Fire", recent: true },
   ],
   happyhardcore: [
-    { artist: "Darren Styles", title: "Holding On" },
+    { artist: "Darren Styles", title: "Save Me" },
     { artist: "Gammer", title: "The Drop" },
     { artist: "Hixxy", title: "Toytown" },
     { artist: "Paul Elstak", title: "Rainbow in the Sky" },
