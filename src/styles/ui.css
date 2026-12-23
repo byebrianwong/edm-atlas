@@ -493,7 +493,6 @@
 .tabs button {
   position: relative;
   padding: 13px 0 12px;
-  white-space: nowrap;
   font-size: 13.5px;
   font-weight: 500;
   color: var(--ink-dim);
@@ -520,13 +519,6 @@
   font-style: normal;
   font-size: 11px;
   color: var(--ink-dim);
-}
-
-/* On the narrowest phones, drop the counts so the three names fit on one line. */
-@media (max-width: 340px) {
-  .tabs em {
-    display: none;
-  }
 }
 
 .panel__block {
@@ -1304,7 +1296,6 @@
     gap: 10px;
   }
   .tabs {
-    gap: 14px;
     margin: 0 -17px;
     padding: 0 17px;
   }

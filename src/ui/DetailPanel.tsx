@@ -90,8 +90,8 @@ export default function DetailPanel() {
   const fam = FAMILY_BY_ID[g.family];
   const tabs: { id: PanelTab; label: string; count?: number }[] = [
     { id: "tracks", label: "Tracks", count: g.examples.length },
-    { id: "sound", label: "Elements" },
-    { id: "connections", label: "History & connections", count: CONNECTIONS[g.id].length },
+    { id: "sound", label: "Sound" },
+    { id: "connections", label: "Connections", count: CONNECTIONS[g.id].length },
   ];
 
   return (

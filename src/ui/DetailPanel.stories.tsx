@@ -6,10 +6,10 @@ import DetailPanel from "./DetailPanel";
  * type and where the genre began. Below it are three tabs:
  *
  * - **Tracks**: real tracks on Spotify, starting with one recommended track
- * - **Elements**: how to recognize the genre, and its drums, bass, harmony and hook,
+ * - **Sound**: how to recognize the genre, and its drums, bass, harmony and hook,
  *   each with its real pattern and a loop you can take apart
- * - **History & connections**: how the genre started, every linked genre and the
- *   reason for each link
+ * - **Connections**: how the genre started, every linked genre and the reason for
+ *   each link
  *
  * Each story sets `selectedId` and `panelTab` through `parameters.atlas`.
  */
@@ -22,7 +22,7 @@ const meta = {
       description: {
         component:
           "Opens from the map, the list or search. `Esc`, the close button and the " +
-          "logo close it. Genre names on the History & connections tab open that genre.",
+          "logo close it. Genre names on the Connections tab open that genre.",
       },
     },
   },
@@ -40,12 +40,12 @@ export const Tracks: Story = {
   },
 };
 
-/** The Elements tab for the genre with the most links. */
+/** The Sound tab for the genre with the most links. */
 export const House: Story = {
   parameters: { atlas: { selectedId: "house", panelTab: "sound" } },
 };
 
-/** The History & connections tab, with all three kinds of link. */
+/** The Connections tab, with all three kinds of link. */
 export const Connections: Story = {
   parameters: { atlas: { selectedId: "trance", panelTab: "connections" } },
 };
