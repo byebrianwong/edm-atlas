@@ -41,7 +41,7 @@ export const SPOTIFY_IDS: Record<string, (string | null)[]> = {
     "1I0mRrowc6HCoED6hoAB2q",
     "7DvYn41w1CZ1mBHbIVUDfO",
     "77VqW84V88aKD8Bi8CzEsP",
-    "1OeW24Ek3LEthuQz1UyYCj"
+    "2BeFVOi5hh545rnHTmDmPF"
   ],
   "prog": [
     "1sgyYCbGhkX3auLHCQ825G",
@@ -138,7 +138,7 @@ export const SPOTIFY_IDS: Record<string, (string | null)[]> = {
     "30WnQsvwFeYEd9k08vV7Dl",
     "1vYUnLz9DfpJCnGB77UFFJ",
     "6A2fGSY2uZcidWpNosshqc",
-    "6PrPWf02VxGUd2jJLs9z1M",
+    "7zJDv2uFYTdvOD3Bd290C8",
     "6ZWYsvOTYigBYoHMpFOyoA"
   ],
   "trance": [
@@ -197,7 +197,7 @@ export const SPOTIFY_IDS: Record<string, (string | null)[]> = {
     "55K24vPjLgAX8yLAq8fErj",
     "4TOIdyhxz1xgAlrrz2HHhT",
     "2Q9F3D53QeclwbsY24cuxO",
-    "7aubh20fHrSDTvNyjop5rK",
+    "2527WUoKIauHY1tx5TCetu",
     "3fjOBczbzIm1HnYcam47YV",
     "6c21bVRfGC8IOXvQVQ2UTb",
     "2UhXctoL90K4p2p4q0izsh"
@@ -269,7 +269,7 @@ export const SPOTIFY_IDS: Record<string, (string | null)[]> = {
   "happyhardcore": [
     "73aOM4jyU3begiIYxYUd89",
     "3G1SVODcssMmS5YM5G3tun",
-    "3SaQ1V2dHOrDyViaN1IEmz",
+    "7AnjesDPOC4EUmUL6TjFkR",
     "2sEeRKHVONJGERCwKCW2ix",
     "2B3TajzKvk5V398bVE0DmD",
     "6L931X4LbkLbvOpJp04YbE",
