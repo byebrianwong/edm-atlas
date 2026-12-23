@@ -21,6 +21,8 @@ built in the browser by a small synthesizer written for this project.
   view, on any screen size. Each linked genre says how it is related. The line style
   shows the kind of link: solid = grew out of, dashed = influenced, dotted = similar
   sound.
+- **Real tracks first**: a genre opens on its Spotify players, starting with one
+  recommended track.
 - **Learn each genre**: how to recognize it, its drums, bass, harmony and hook with
   the actual pattern drawn out, vocals, track layout, typical gear, and where and
   when it began.
@@ -28,7 +30,6 @@ built in the browser by a small synthesizer written for this project.
   a layer or switch it off while it plays.
 - **Why genres are related**: a written reason for every link, plus what the two
   genres share in beat and tempo.
-- **Real examples**: Spotify players, starting with one recommended track.
 - **Search** (`/`) by genre or artist, and a family filter.
 - **Accessible fallback** — a full 2D list view (also the no-WebGL path and the
   SEO surface), keyboard support, and `prefers-reduced-motion` handling.
@@ -112,6 +113,10 @@ To re-resolve everything against the official Spotify Web API (most accurate):
 
    It searches each example track, writes `src/data/spotifyIds.ts`, and prints any
    tracks that didn't resolve for manual review.
+
+   The script takes Spotify's first match, which is sometimes a remix, a cover or a
+   copy that can't be played. It also overwrites links that were corrected by hand.
+   Read the diff before you commit it.
 
 Playback uses Spotify's embed iframe: logged-out listeners get the ~30s preview;
 signed-in Spotify users get full tracks. Audio stays inside Spotify's player.

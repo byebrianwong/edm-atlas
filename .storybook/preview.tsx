@@ -24,7 +24,7 @@ const ATLAS_DEFAULTS = {
   webglOk: true,
   view: "galaxy" as const,
   labelMode: "core" as const,
-  panelTab: "sound" as const,
+  panelTab: "tracks" as const,
   searchOpen: false,
   playing: null,
   loading: null,

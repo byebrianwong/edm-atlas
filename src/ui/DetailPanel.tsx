@@ -89,9 +89,9 @@ export default function DetailPanel() {
   if (!g) return null;
   const fam = FAMILY_BY_ID[g.family];
   const tabs: { id: PanelTab; label: string; count?: number }[] = [
+    { id: "tracks", label: "Tracks", count: g.examples.length },
     { id: "sound", label: "Sound" },
     { id: "connections", label: "Connections", count: CONNECTIONS[g.id].length },
-    { id: "tracks", label: "Tracks", count: g.examples.length },
   ];
 
   return (
@@ -146,9 +146,9 @@ export default function DetailPanel() {
         </div>
 
         <div id="panel-body" role="tabpanel" aria-labelledby={`tab-${tab}`}>
+          {tab === "tracks" && <TracksTab g={g} />}
           {tab === "sound" && <SoundTab key={g.id} g={g} />}
           {tab === "connections" && <ConnectionsTab g={g} />}
-          {tab === "tracks" && <TracksTab g={g} />}
         </div>
       </div>
     </aside>

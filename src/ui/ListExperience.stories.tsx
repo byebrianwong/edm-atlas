@@ -51,5 +51,9 @@ export const Browse: Story = {
 
 /** A genre already open — the detail panel floats over the grid. */
 export const GenreOpen: Story = {
-  parameters: { atlas: { view: "list", selectedId: "dnb" } },
+  parameters: {
+    atlas: { view: "list", selectedId: "dnb" },
+    // Spotify draws these players, so their look can change without a code change.
+    chromatic: { ignoreSelectors: [".spotify-embed"] },
+  },
 };

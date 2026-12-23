@@ -5,10 +5,11 @@ import DetailPanel from "./DetailPanel";
  * The panel that opens when you pick a genre. The header gives the tempo, the beat
  * type and where the genre began. Below it are three tabs:
  *
+ * - **Tracks**: real tracks on Spotify, starting with one recommended track
  * - **Sound**: how to recognize the genre, and its drums, bass, harmony and hook,
  *   each with its real pattern and a loop you can take apart
- * - **Connections**: every linked genre and the reason for the link
- * - **Tracks**: real tracks on Spotify
+ * - **Connections**: how the genre started, every linked genre and the reason for
+ *   each link
  *
  * Each story sets `selectedId` and `panelTab` through `parameters.atlas`.
  */
@@ -30,9 +31,18 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+/** The Tracks tab, which is the one that opens first. */
+export const Tracks: Story = {
+  parameters: {
+    atlas: { selectedId: "house" },
+    // Spotify draws these players, so their look can change without a code change.
+    chromatic: { ignoreSelectors: [".spotify-embed"] },
+  },
+};
+
 /** The Sound tab for the genre with the most links. */
 export const House: Story = {
-  parameters: { atlas: { selectedId: "house" } },
+  parameters: { atlas: { selectedId: "house", panelTab: "sound" } },
 };
 
 /** The Connections tab, with all three kinds of link. */
@@ -42,7 +52,7 @@ export const Connections: Story = {
 
 /** A half-time beat, and a genre with layers switched off. */
 export const Dubstep: Story = {
-  parameters: { atlas: { selectedId: "dubstep", muted: ["harmony"], solo: null } },
+  parameters: { atlas: { selectedId: "dubstep", panelTab: "sound", muted: ["harmony"], solo: null } },
 };
 
 /** The only genre in its family. */

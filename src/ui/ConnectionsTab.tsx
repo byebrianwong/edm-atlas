@@ -58,7 +58,7 @@ function LinkCard({ g, c }: { g: Genre; c: Connection }) {
   );
 }
 
-/** Every genre this one is linked to, and the reason for each link. */
+/** How the genre started, every genre it is linked to, and the reason for each link. */
 export default function ConnectionsTab({ g }: { g: Genre }) {
   const select = useAtlas((s) => s.select);
   const all = CONNECTIONS[g.id];
